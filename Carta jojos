@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Carta de Amor JoJo Style</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Arial Black', sans-serif;
+      overflow-x: hidden;
+      background: linear-gradient(to bottom, #f0f8ff, #fff);
+      color: #2b2b2b;
+      transition: background 2s ease;
+    }
+
+    .section {
+      padding: 100px 20px;
+      text-align: center;
+      position: relative;
+    }
+
+    .heart {
+      position: fixed;
+      top: -50px;
+      font-size: 24px;
+      animation: fall 5s infinite;
+      color: pink;
+      opacity: 0.7;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh);
+        opacity: 0;
+      }
+    }
+
+    .josuke {
+      max-width: 300px;
+      border: 5px solid #800080;
+      border-radius: 10px;
+    }
+
+    .dio {
+      max-width: 300px;
+      border: 5px solid gold;
+      border-radius: 10px;
+    }
+
+    #dio-section {
+      background: #1a1a1a;
+      color: gold;
+      transition: all 1s ease;
+    }
+
+    .stand-attack {
+      font-size: 3em;
+      color: red;
+      animation: dramaticZoom 2s ease forwards;
+      opacity: 0;
+    }
+
+    @keyframes dramaticZoom {
+      0% { transform: scale(0); opacity: 0; }
+      50% { transform: scale(1.5); opacity: 1; }
+      100% { transform: scale(1); opacity: 0; }
+    }
+
+    .final-message {
+      font-size: 2em;
+      margin-top: 50px;
+      opacity: 0;
+      animation: fadeIn 3s ease 3s forwards;
+    }
+
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+      }
+    }
+
+    textarea {
+      margin-top: 30px;
+      width: 80%;
+      height: 100px;
+      font-size: 1em;
+      padding: 10px;
+    }
+
+    audio {
+      display: block;
+      margin: 20px auto;
+    }
+
+    /* Hearts generator */
+    .heart-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 999;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="heart-container" id="hearts"></div>
+
+  <audio autoplay loop controls>
+    <source src="tu-musica-romantica.mp3" type="audio/mpeg">
+    Tu navegador no soporta audio.
+  </audio>
+
+  <div class="section" id="josuke-section">
+    <img src="josuke.png" alt="Josuke" class="josuke">
+    <h1>Mi amor,</h1>
+    <p>
+      En estos cinco meses, cada momento contigo ha sido tan brillante como un Stand en plena batalla.<br>
+      Tu amor ha sido mi poder, y tú, mi razón de pelear cada día con una sonrisa.<br><br>
+      Eres más fabuloso que el peinado de Josuke, más fuerte que Star Platinum y más brillante que cualquier Stand. 💖
+    </p>
+    <textarea placeholder="Escribe algo especial para él aquí..."></textarea>
+  </div>
+
+  <div class="section" id="dio-section">
+    <img src="dio.png" alt="DIO" class="dio">
+    <div class="stand-attack" id="attack-text">¡Haz sido atacado por el stand: Love!</div>
+    <div class="final-message">Felices 5 meses, gracias por ser un excelente novio 💛</div>
+  </div>
+
+  <script>
+    // Generar corazones
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.textContent = '💖';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = (3 + Math.random() * 2) + 's';
+      document.getElementById('hearts').appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 5000);
+    }
+
+    setInterval(createHeart, 300);
+
+    // Detectar scroll para activar sección DIO
+    window.addEventListener('scroll', () => {
+      const dioSection = document.getElementById('dio-section');
+      const attackText = document.getElementById('attack-text');
+      const triggerPoint = window.innerHeight * 0.5;
+
+      if (dioSection.getBoundingClientRect().top < triggerPoint) {
+        attackText.style.opacity = '1';
+        attackText.style.animation = 'dramaticZoom 2s ease forwards';
+        dioSection.style.background = '#2d2d00';
+        dioSection.style.color = 'gold';
+      }
+    });
+  </script>
+
+</body>
+</html>
